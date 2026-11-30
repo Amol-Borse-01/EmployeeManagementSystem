@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeopleDesk | Employee Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="#">
+                <span class="brand-mark">P</span>
+                <span>people<span class="brand-light">desk</span></span>
+            </a>
+
+            <div class="side-label">WORKSPACE</div>
+            <nav class="side-nav">
+                <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+                <a class="nav-link" href="#employeeForm"><span class="nav-icon">＋</span> Add employee</a>
+                <a class="nav-link" href="#directory"><span class="nav-icon">☷</span> Directory</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <!-- <div class="help-card">
+                <div class="help-icon">✦</div>
+                <strong>Need a hand?</strong>
+                <p>Keep your team information organized in one place.</p>
+                <a href="#directory">View directory ↗</a>
+            </div> -->
+                <div class="profile">
+                    <div class="avatar">AD</div>
+                    <div><strong>Admin Desk</strong><small>Administrator</small></div>
+                    <span class="profile-dots">•••</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar" id="overview">
+                <div>
+                    <p class="eyebrow">MONDAY, YOUR WORKSPACE</p>
+                    <h1>Team overview <span class="wave">✳</span></h1>
+                    <p class="subheading">A clear view of your people, all in one place.</p>
+                </div>
+                <a class="top-action" href="#employeeForm"><span>＋</span> Add employee</a>
+            </header>
+
+            <section class="welcome-panel">
+                <div class="welcome-art" aria-hidden="true">
+                    <section class="welcome-panel">
+                        <a href="#Peoples">
+                        <img src="images/PeopleDesk Teamwork Dashboard.webp"
+                         alt="PeopleDesk Banner"
+                          class="banner-image"
+                        /></a>
+
+                    </section>
+                </div>
+            </section>
+
+            <section class="stats-grid" aria-label="Employee statistics">
+                <article class="stat-card">
+                    <div class="stat-icon mint">♙</div>
+                    <div>
+                        <p>Total employees</p><strong id="totalEmployees">—</strong><small>People in your
+                            workspace</small>
+                    </div>
+                    <span class="stat-arrow">↗</span>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon peach">▤</div>
+                    <div>
+                        <p>Departments</p><strong id="totalDepartments">—</strong><small>Across your
+                            organization</small>
+                    </div>
+                    <span class="stat-arrow">↗</span>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon blue">⌖</div>
+                    <div>
+                        <p>Locations</p><strong id="totalCities">—</strong><small>Cities represented</small>
+                    </div>
+                    <span class="stat-arrow">↗</span>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon yellow">₹</div>
+                    <div>
+                        <p>Average salary</p><strong id="averageSalary">—</strong><small>Monthly average</small>
+                    </div>
+                    <span class="stat-arrow">↗</span>
+                </article>
+            </section>
+
+            <section class="workspace-grid">
+                <section class="panel form-panel" id="addEmployee">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">PEOPLE OPERATIONS</p>
+                            <h2 id="formHeading">Add a team member</h2>
+                            <p class="section-desc">Enter the details below to create an employee record.</p>
+                        </div>
+                        <span class="heading-symbol">＋</span>
+                    </div>
+                    <form id="employeeForm">
+                        <input type="hidden" id="mongoId">
+                        <div class="form-group">
+                            <label for="employeeId">Employee ID</label>
+                            <input type="text" id="employeeId" placeholder="e.g. EMP101" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="name">Full name</label>
+                            <input type="text" id="name" placeholder="Enter employee name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email address</label>
+                            <input type="email" id="email" placeholder="name@company.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <select id="department" required>
+                                <option value="">Choose department</option>
+                                <option>IT</option>
+                                <option>HR</option>
+                                <option>Finance</option>
+                                <option>Sales</option>
+                                <option>Marketing</option>
+                                <option>Operations</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="designation">Designation</label>
+                            <input type="text" id="designation" placeholder="e.g. Software Developer" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="salary">Monthly salary (₹)</label>
+                            <input type="number" id="salary" placeholder="Enter amount" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" placeholder="e.g. Pune" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" required>
+                                <option value="">Choose gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="submitBtn" class="primary-btn">＋ Add employee</button>
+                            <button type="button" onclick="resetForm()" class="secondary-btn">Clear form</button>
+                        </div>
+                    </form>
+                </section>
+
+                <aside class="side-note">
+                    <div class="note-mark">✳</div>
+                    <p class="eyebrow">A LITTLE REMINDER</p>
+                    <h3>Good records.<br><em>Better decisions.</em></h3>
+                    <p>Keep employee information accurate and up to date. Your team directory will always be ready when
+                        you need it.</p>
+                    <div class="note-bottom"><span class="note-avatar">P</span><span>Built for people<br><b>who build
+                                teams.</b></span></div>
+                </aside>
+            </section>
+
+            <section class="panel directory-panel" id="directory">
+                <div class="directory-heading">
+                    <div>
+                        <p class="eyebrow">YOUR PEOPLE</p>
+                        <h2>Employee directory</h2>
+                        <p class="section-desc">Browse, search and manage your team members.</p>
+                    </div>
+                    <div class="directory-tools">
+                        <label class="search-box"><span>⌕</span><input type="search" id="search"
+                                placeholder="Search name, ID or department..."></label>
+                        <span class="directory-count" id="employeeCount">Loading...</span>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>EMPLOYEE</th>
+                                <th>EMPLOYEE ID</th>
+                                <th>DEPARTMENT</th>
+                                <th>DESIGNATION</th>
+                                <th>SALARY</th>
+                                <th>LOCATION</th>
+                                <th>GENDER</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeeTable"></tbody>
+                    </table>
+                </div>
+                <div class="table-foot" id="Peoples"><span>PeopleDesk · Employee records</span><span id="tableSummary">Your team at a
+                        glance</span></div>
+            </section>
+
+            <footer class="footer">© 2026 PeopleDesk <span>Made for better teams.</span></footer>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
