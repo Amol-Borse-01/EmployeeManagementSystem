@@ -28,7 +28,7 @@ router.get("/all", async (req, res) => {
 
         res.json(employees);
     }
-    catch (error) {
+    catch(error){
         res.status(500).json({
             message: error.message
         });
@@ -92,7 +92,7 @@ router.delete("/delete/:id", async (req, res) => {
         if (!employee) {
             return res.status(404).json({
                 message: "Employee Not Found"
-            });
+             });
         }
 
         res.json({
