@@ -1,8 +1,17 @@
-/* Main page settings */
+/* ==============================
+   Employee Management System
+   Clean mid-level responsive CSS
+   ============================== */
+
+/* Basic settings */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -23,20 +32,20 @@ select {
     font: inherit;
 }
 
+/* Main layout */
 .app-shell {
     min-height: 100vh;
     display: flex;
 }
 
-/* Sidebar */
 .sidebar {
     width: 238px;
+    min-height: 100vh;
     background-color: #19343b;
     color: #dce7e7;
     position: fixed;
     top: 0;
     left: 0;
-    bottom: 0;
     padding: 25px 18px;
     display: flex;
     flex-direction: column;
@@ -49,17 +58,18 @@ select {
     color: white;
     font-size: 20px;
     font-weight: bold;
-    padding: 0 8px 42px;
+    padding: 0 8px 35px;
 }
 
 .brand-mark {
     width: 35px;
     height: 35px;
-    border-radius: 10px;
+    border-radius: 9px;
     background-color: #bce8d9;
     color: #174e49;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 19px;
 }
 
@@ -80,19 +90,20 @@ select {
 }
 
 .side-nav {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 7px;
 }
 
 .nav-link {
     padding: 12px 14px;
-    border-radius: 9px;
+    border-radius: 8px;
     color: #b9c9c9;
     font-weight: bold;
     display: flex;
     align-items: center;
     gap: 12px;
-    transition: background-color 0.2s;
+    transition: 0.2s;
 }
 
 .nav-link:hover,
@@ -125,7 +136,7 @@ select {
 .help-card {
     background-color: #223f45;
     border: 1px solid #36545a;
-    border-radius: 13px;
+    border-radius: 12px;
     padding: 16px;
     margin-bottom: 20px;
 }
@@ -168,8 +179,9 @@ select {
     border-radius: 50%;
     background-color: #e9c6a5;
     color: #674c3c;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 11px;
     font-weight: bold;
 }
@@ -190,7 +202,7 @@ select {
     color: #9aafaf;
 }
 
-/* Main content area */
+/* Main content */
 .main-content {
     width: calc(100% - 238px);
     margin-left: 238px;
@@ -202,6 +214,7 @@ select {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 15px;
     margin-bottom: 23px;
 }
 
@@ -243,6 +256,7 @@ h1 {
     font-weight: bold;
     font-size: 12px;
     cursor: pointer;
+    transition: background-color 0.2s;
 }
 
 .top-action:hover,
@@ -255,17 +269,19 @@ h1 {
     margin-right: 5px;
 }
 
-/* Welcome section */
+/* Welcome banner */
 .welcome-panel {
     width: 100%;
     height: 300px;
-    border-radius: 20px;
+    border-radius: 18px;
     overflow: hidden;
     position: relative;
     margin-bottom: 20px;
+    display: block;
 }
 
-.banner-image {
+.banner-image,
+.welcome-art img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -279,18 +295,8 @@ h1 {
     left: 0;
     width: 100%;
     height: 100%;
-    right: 0;
     z-index: 1;
 }
-
-.welcome-art img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-}
-
 
 .welcome-copy {
     max-width: 490px;
@@ -307,7 +313,7 @@ h1 {
 
 .welcome-copy h2 {
     font-size: 34px;
-    line-height: 1.15;
+    line-height: 1.2;
     margin: 13px 0 10px;
     color: #1c3d3c;
 }
@@ -338,15 +344,7 @@ h1 {
     margin-left: 8px;
 }
 
-.welcome-art {
-    position: absolute;
-    right: 5%;
-    top: 0;
-    width: 43%;
-    height: 100%;
-    overflow: hidden;
-}
-
+/* Decorative banner elements */
 .orbit {
     position: absolute;
     border: 1px solid #9acdc0;
@@ -367,8 +365,8 @@ h1 {
 
 .art-card {
     position: absolute;
-    border-radius: 15px;
-    box-shadow: 0 12px 30px #255d5430;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px #255d5430;
 }
 
 .card-back {
@@ -379,7 +377,7 @@ h1 {
     right: 30px;
     top: 40px;
     padding: 17px;
-    transform: rotate(8deg);
+    transform: rotate(6deg);
 }
 
 .card-back span {
@@ -409,7 +407,7 @@ h1 {
     right: 115px;
     top: 62px;
     padding: 16px;
-    transform: rotate(-5deg);
+    transform: rotate(-4deg);
 }
 
 .mini-top {
@@ -439,8 +437,9 @@ h1 {
     border-radius: 50%;
     background-color: #f0c9a7;
     color: #725340;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 8px;
     font-weight: bold;
     border: 2px solid white;
@@ -502,15 +501,16 @@ h1 {
     color: #46736b;
 }
 
-/* Dashboard cards */
+/* Summary cards */
 .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
     gap: 13px;
     margin-bottom: 20px;
 }
 
 .stat-card {
+    flex: 1;
+    min-width: 0;
     background-color: white;
     border: 1px solid #e8edf0;
     border-radius: 12px;
@@ -518,15 +518,15 @@ h1 {
     display: flex;
     align-items: center;
     gap: 12px;
-    min-width: 0;
 }
 
 .stat-icon {
     width: 39px;
     height: 39px;
-    border-radius: 11px;
-    display: grid;
-    place-items: center;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 19px;
     flex-shrink: 0;
 }
@@ -575,10 +575,9 @@ h1 {
     font-size: 15px;
 }
 
-/* Employee form and side note */
+/* Form and side information */
 .workspace-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 255px;
+    display: flex;
     gap: 16px;
     margin-bottom: 20px;
 }
@@ -590,6 +589,8 @@ h1 {
 }
 
 .form-panel {
+    flex: 1;
+    min-width: 0;
     padding: 23px 25px;
 }
 
@@ -597,6 +598,7 @@ h1 {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    gap: 12px;
     margin-bottom: 21px;
 }
 
@@ -611,19 +613,21 @@ h1 {
     height: 35px;
     background-color: #e5f4ee;
     color: #288273;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 21px;
 }
 
 #employeeForm {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 13px 15px;
 }
 
 .form-group {
+    width: calc(50% - 8px);
     display: flex;
     flex-direction: column;
     gap: 7px;
@@ -660,7 +664,7 @@ h1 {
 }
 
 .form-actions {
-    grid-column: 1 / -1;
+    width: 100%;
     display: flex;
     gap: 9px;
     margin-top: 6px;
@@ -686,6 +690,8 @@ h1 {
 }
 
 .side-note {
+    width: 255px;
+    flex-shrink: 0;
     background-color: #244b4b;
     color: white;
     border-radius: 14px;
@@ -755,8 +761,9 @@ h1 {
     border-radius: 50%;
     background-color: #a8d9c9;
     color: #24544c;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-weight: bold;
 }
 
@@ -769,8 +776,8 @@ h1 {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    margin-bottom: 19px;
     gap: 15px;
+    margin-bottom: 19px;
 }
 
 .directory-tools {
@@ -808,13 +815,14 @@ h1 {
 }
 
 .table-container {
+    width: 100%;
     overflow-x: auto;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 900px;
+    min-width: 700px;
 }
 
 th {
@@ -876,6 +884,7 @@ td:first-child {
 .table-foot {
     display: flex;
     justify-content: space-between;
+    gap: 10px;
     color: #9aa8a4;
     font-size: 9px;
     padding-top: 13px;
@@ -884,6 +893,7 @@ td:first-child {
 .footer {
     display: flex;
     justify-content: space-between;
+    gap: 10px;
     color: #9aa8a4;
     font-size: 9px;
     padding: 19px 2px 0;
@@ -893,66 +903,47 @@ td:first-child {
     color: #b1bbb8;
 }
 
-/* Tablet screen */
-@media (max-width: 1150px) {
+/* Smooth section navigation */
+#overview,
+#addEmployee,
+#directory {
+    scroll-margin-top: 20px;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
     .main-content {
-        padding: 25px 23px;
-    }
-
-    .workspace-grid {
-        grid-template-columns: minmax(0, 1fr) 220px;
-    }
-
-    .welcome-art {
-        right: 0;
-        width: 40%;
+        padding: 25px 22px;
     }
 
     .stats-grid {
-        gap: 9px;
+        flex-wrap: wrap;
     }
 
     .stat-card {
-        padding: 13px;
-        gap: 8px;
-    }
-}
-
-/* Small laptop and tablet */
-@media (max-width: 900px) {
-    .sidebar {
-        width: 190px;
-    }
-
-    .main-content {
-        margin-left: 190px;
-        width: calc(100% - 190px);
+        flex: 1 1 calc(50% - 13px);
     }
 
     .workspace-grid {
-        grid-template-columns: 1fr;
+        flex-direction: column;
     }
 
     .side-note {
+        width: 100%;
         min-height: 190px;
     }
 
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
     .welcome-art {
-        opacity: 0.55;
-        right: -40px;
+        opacity: 0.65;
     }
 }
 
-/* Mobile screen */
-@media (max-width: 650px) {
+/* Small tablet and mobile */
+@media (max-width: 700px) {
     .sidebar {
         position: static;
         width: 100%;
-        height: auto;
+        min-height: auto;
         padding: 14px 16px;
     }
 
@@ -970,8 +961,9 @@ td:first-child {
     }
 
     .side-nav {
-        display: flex;
+        flex-direction: row;
         overflow-x: auto;
+        padding-bottom: 3px;
     }
 
     .nav-link {
@@ -981,14 +973,17 @@ td:first-child {
     }
 
     .main-content {
-        margin: 0;
         width: 100%;
+        margin: 0;
         padding: 22px 14px;
     }
 
     .topbar {
         align-items: flex-start;
-        gap: 12px;
+    }
+
+    h1 {
+        font-size: 23px;
     }
 
     .top-action {
@@ -997,17 +992,12 @@ td:first-child {
         font-size: 10px;
     }
 
-    h1 {
-        font-size: 23px;
-    }
-
     .welcome-panel {
-        padding: 25px 23px;
-        min-height: 220px;
+        height: 230px;
     }
 
     .welcome-copy h2 {
-        font-size: 29px;
+        font-size: 27px;
     }
 
     .welcome-copy p {
@@ -1015,9 +1005,52 @@ td:first-child {
     }
 
     .welcome-art {
-        opacity: 0.18;
-        width: 70%;
-        right: -80px;
+        opacity: 0.25;
+    }
+
+    .card-front,
+    .card-back,
+    .orbit,
+    .orbit-two {
+        transform: scale(0.8);
+        transform-origin: center;
+    }
+
+    .directory-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .directory-tools {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .topbar {
+        flex-direction: column;
+    }
+
+    .top-action {
+        align-self: flex-start;
+    }
+
+    .welcome-panel {
+        height: 210px;
+    }
+
+    .welcome-copy h2 {
+        font-size: 23px;
+    }
+
+    .welcome-copy p {
+        font-size: 11px;
     }
 
     .stats-grid {
@@ -1025,12 +1058,15 @@ td:first-child {
     }
 
     .stat-card {
+        flex: 1 1 calc(50% - 8px);
         padding: 12px 9px;
+        gap: 8px;
     }
 
     .stat-icon {
         width: 32px;
         height: 32px;
+        font-size: 16px;
     }
 
     .stat-card strong {
@@ -1047,72 +1083,22 @@ td:first-child {
     }
 
     #employeeForm {
-        grid-template-columns: 1fr;
-    }
-
-    .form-actions {
-        grid-column: 1;
-    }
-
-    .directory-heading {
-        align-items: flex-start;
         flex-direction: column;
     }
 
-    .directory-tools {
+    .form-group {
         width: 100%;
-        justify-content: space-between;
     }
 
-    .search-box {
-        width: 100%;
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .side-note {
+        padding: 20px;
     }
 
     .footer {
-        gap: 10px;
         flex-wrap: wrap;
     }
-}
-
-
-/* Full width welcome banner */
-.welcome-panel {
-    width: 100% !important;
-    height: 300px;
-    padding: 0 !important;
-    margin-bottom: 20px;
-    display: block !important;
-    position: relative;
-    overflow: hidden;
-    border-radius: 20px;
-}
-
-/* Remove old image width restriction */
-.welcome-art {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    width: 100% !important;
-    height: 100%;
-    opacity: 1;
-}
-
-/* Banner image */
-.banner-image,
-.welcome-art img {
-    width: 100% !important;
-    height: 100% !important;
-    display: block;
-    object-fit: cover;
-    object-position: center;
-}
-html {
-    scroll-behavior: smooth;
-}
-
-#overview   ,
-#addEmployee,
-#directory {
-    scroll-margin-top: 20px;
 }
